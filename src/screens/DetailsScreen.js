@@ -56,60 +56,37 @@ export default function DetailsScreen({ route }) {
     return ingredients;
   };
 const getInstructionSteps = () => {
-
   let instructions =
     mealDetails.strInstructions || '';
-
   instructions = instructions
     .replace(/\r\n/g, '\n')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // =========================
-  // CAS 1 : Step 1 / Step 2
-  // =========================
-
   const stepRegex =
     /step\s*(\d+)\s*[:\-]?\s*(.*?)(?=step\s*\d+|$)/gi;
-
   const stepResults = [];
-
   let match;
-
   while ((match = stepRegex.exec(instructions)) !== null) {
-
     const stepNumber = match[1];
-
     const text = match[2].trim();
-
     if (text.length > 0) {
-
       stepResults.push(
         `Step ${stepNumber}: ${text}`
       );
     }
   }
-
   if (stepResults.length > 0) {
     return stepResults;
   }
-
-  // =========================
-  // CAS 2 : 1. 2. 3.
-  // =========================
-
   const numberedRegex =
     /\d+\.\s*([\s\S]*?)(?=\d+\.|$)/g;
-
   const numberedSteps = [];
-
   let numberedMatch;
-
   while (
     (numberedMatch =
       numberedRegex.exec(instructions)) !== null
   ) {
-
     const text =
       numberedMatch[1].trim();
 
@@ -118,15 +95,9 @@ const getInstructionSteps = () => {
       numberedSteps.push(text);
     }
   }
-
   if (numberedSteps.length > 0) {
     return numberedSteps;
   }
-
-  // =========================
-  // CAS 3 : phrases normales
-  // =========================
-
   return instructions
     .split(/(?<=[.!?])\s+/)
     .map(s => s.trim())
